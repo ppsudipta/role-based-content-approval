@@ -23,14 +23,14 @@ class AuthController extends Controller
                 'name' => $request->name,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
-                'role' => $request->role
+                'role' => 'author'
             ]);
 
             $token = $user->createToken('api-token')->plainTextToken;
 
             Log::info('User registered', [
                 'user_id' => $user->id,
-                'email' => $user->email
+                'role' => $user->role
             ]);
 
             return ApiResponse::success([
@@ -54,7 +54,7 @@ class AuthController extends Controller
 
             if (!$user || !Hash::check($request->password, $user->password)) {
                 Log::warning('Invalid login attempt', [
-                    'email' => $request->email
+                    'reason' => 'invalid_credentials'
                 ]);
 
                 return ApiResponse::error('Invalid credentials', 401);

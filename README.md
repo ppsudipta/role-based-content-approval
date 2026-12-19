@@ -1,4 +1,4 @@
-# Role-Based Content Approval System (Laravel 12)
+# Role-Based Content Approval Platform | Laravel 12
 
 ## 🚀 Overview
 
@@ -90,7 +90,7 @@ php artisan install:api
 * Database transactions
 * Activity logging
 
-## 🧪 Test Users
+## Isolated development fixtures only
 
 | Role    | Email                                       | Password |
 | ------- | ------------------------------------------- | -------- |
@@ -98,7 +98,7 @@ php artisan install:api
 | Manager | [manager@test.com](mailto:manager@test.com) | 123456 |
 | Admin   | [admin@test.com](mailto:admin@test.com)     | 123456 |
 
-## ✅ Notes
+## Operational and authorization controls
 
 * Only authors can create/update posts
 * Only managers/admins can approve/reject
@@ -109,3 +109,11 @@ php artisan install:api
 ## 📌 Author
 
 Sudipta Patra
+
+- Transactional row locks serialize post mutations before state checks.
+- Login and registration are rate limited.
+- [Release operations](docs/release-operations.md) · [Quality gate](.github/workflows/validate.yml)
+
+Independent application implementation. CI results and deployment review determine release readiness; no live production usage is claimed.
+
+Public registration can create authors only. Manager and admin roles require an approved administrative provisioning workflow. The dependency audit currently identifies legacy dependency advisories; update the lockfile and rerun CI before any release. Dependabot is configured to propose reviewed updates.
