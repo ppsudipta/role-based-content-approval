@@ -37,7 +37,7 @@ class PostService
     {
         return DB::transaction(function () use ($post, $data, $user) {
 
-            // 🔥 Business rule check
+            $post = Post::query()->lockForUpdate()->findOrFail($post->id);
             if ($post->status !== 'pending') {
                 throw new AuthorizationException('Post already processed');
             }
@@ -60,7 +60,7 @@ class PostService
     {
         return DB::transaction(function () use ($post, $user) {
 
-            // 🔥 FIX HERE
+            $post = Post::query()->lockForUpdate()->findOrFail($post->id);
             if ($post->status !== 'pending') {
                 throw new AuthorizationException('Post already processed');
             }
@@ -83,7 +83,7 @@ class PostService
     {
         return DB::transaction(function () use ($post, $user, $reason) {
 
-            // 🔥 FIX HERE ALSO
+            $post = Post::query()->lockForUpdate()->findOrFail($post->id);
             if ($post->status !== 'pending') {
                 throw new AuthorizationException('Post already processed');
             }
@@ -108,6 +108,7 @@ class PostService
     {
         DB::transaction(function () use ($post, $user) {
 
+            $post = Post::query()->lockForUpdate()->findOrFail($post->id);
             $postId = $post->id;
 
             $post->delete();
