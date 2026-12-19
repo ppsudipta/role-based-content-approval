@@ -115,3 +115,5 @@ Sudipta Patra
 - [Release operations](docs/release-operations.md) · [Quality gate](.github/workflows/validate.yml)
 
 Independent application implementation. CI results and deployment review determine release readiness; no live production usage is claimed.
+
+Public registration can create authors only. Manager and admin roles require an approved administrative provisioning workflow. The dependency audit currently identifies legacy dependency advisories; update the lockfile and rerun CI before any release. Dependabot is configured to propose reviewed updates.
